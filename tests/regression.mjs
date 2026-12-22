@@ -1,4 +1,4 @@
-// 이전 단일 HTML(legacy)과 새 빌드(docs)를 같은 조작으로 돌려 화면 글자와 결과 파일이 같은지 비교한다.
+// 이전 단일 HTML(legacy)과 새 빌드(docs)를 같은 조작으로 돌려 엔진이 채운 화면 글자와 결과 파일이 같은지 비교한다.
 // 시각과 난수를 고정하므로 결과 PDF는 바이트까지 같아야 한다.
 import { createHash } from 'node:crypto';
 import { once } from 'node:events';
@@ -101,12 +101,26 @@ async function open(version) {
   return { context, external, log, page };
 }
 
-const screen = async (page) => {
-  // 숨긴 영역은 빼고 보이는 글자만 비교하므로 innerText가 필요하다
-  // oxlint-disable-next-line unicorn/prefer-dom-node-text-content
-  const text = await page.locator('.wrap').innerText();
+// 엔진이 내용을 채우는 영역. 화면 틀의 문구와 배치는 버전마다 달라도 된다
+const regions =
+  'dz1 st1 shSch1 mergeWarn dbg1 fdRes1 rawThead rawtbody rawSum rawWarn floorHint resBox resolvedThead restbody dz2 st2 tagprev pageFloors rbSum rOk rOkL rMiss rMissL rTotal rTotalL rExcl msn outSplit rbEd'.split(
+    ' ',
+  );
 
-  return text.replace(/ver\.\d+\.\d+/u, 'ver').replaceAll(/\s+/gu, ' ');
+const screen = async (page) => {
+  const texts = await page.evaluate(
+    (ids) =>
+      ids.map((id) => {
+        const element = document.querySelector(`#${id}`);
+
+        // 숨긴 영역은 빼고 보이는 글자만 비교하므로 innerText가 필요하다
+        // oxlint-disable-next-line unicorn/prefer-dom-node-text-content
+        return `[${id}] ${element.checkVisibility() ? element.innerText : ''}`;
+      }),
+    regions,
+  );
+
+  return texts.join('').replaceAll(/[\s💾📂↺]/gu, '');
 };
 
 async function runCase(version, test, previous) {
@@ -145,7 +159,7 @@ async function runCase(version, test, previous) {
         .locator('input[data-tag="W1"][data-k="vert"]')
         .first()
         .press('Enter');
-      await page.locator('text=+ 항목 추가').click();
+      await page.getByRole('button', { name: '항목 추가' }).click();
       await page.locator('.del-btn[data-tag="HW42"]').click();
       result.screens.push(await screen(page));
     }
@@ -202,7 +216,7 @@ async function runRebar(version) {
       .evaluate((canvas) => canvas.toDataURL());
     result.files.push({ name: 'preview', body: Buffer.from(preview) });
   };
-  await page.locator('.tab[data-t=rebar]').click();
+  await page.locator('[data-t=rebar]').click();
   await page.locator('#rbPrev[data-w]').waitFor();
   await shot();
   await page.locator('input[data-p="members.3.ld.13"]').fill('300');
@@ -222,14 +236,16 @@ async function runRebar(version) {
   await page.locator('#rbSiteSel').selectOption('시험현장');
   await page.getByRole('button', { name: '불러오기', exact: true }).click();
   await shot();
-  await page.locator('text=구조일반사항 기본값 >> nth=0').click();
+  await page
+    .locator('#rbEd button >> text=구조일반사항 기본값 >> nth=0')
+    .click();
   await page.locator('#rbFi').setInputFiles({
     name: 'a.json',
     mimeType: 'application/json',
     buffer: json.body,
   });
   await shot();
-  await page.locator('text=주석 삽입으로 돌아가기').click();
+  await page.locator('[data-t=anno]').click();
   result.screens.push(await screen(page));
   await context.close();
 

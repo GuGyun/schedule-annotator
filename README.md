@@ -15,18 +15,19 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-| 명령         | 동작                                                    |
-| ------------ | ------------------------------------------------------- |
-| `pnpm build` | 정적 파일과 오프라인 캐시 목록을 `docs`에 생성          |
-| `pnpm test`  | 이전 단일 HTML과 새 빌드의 화면·결과 파일이 같은지 비교 |
-| `pnpm check` | 포맷, Oxlint, 타입, Knip 검사                           |
-| `pnpm fmt`   | Oxfmt로 소스 정리                                       |
+| 명령         | 동작                                                         |
+| ------------ | ------------------------------------------------------------ |
+| `pnpm build` | 정적 파일과 오프라인 캐시 목록을 `docs`에 생성               |
+| `pnpm test`  | 이전 단일 HTML과 새 빌드의 인식 결과·출력 파일이 같은지 비교 |
+| `pnpm check` | 포맷, Oxlint, 타입, Knip 검사                                |
+| `pnpm fmt`   | Oxfmt로 소스 정리                                            |
 
 `pnpm test`는 `docs`의 빌드 결과를 검사하므로 `pnpm build` 다음에 실행합니다. Chromium이 없으면 `pnpm exec playwright install chromium`으로 받습니다.
 
 ## 코드 구조
 
-- `src/app`: 화면 골격 (React 19, TypeScript)
+- `src/app`: 화면 골격 (React 19, TypeScript). 구성은 CM포켓과 같고 색상은 이전 버전을 유지
+- `src/styles`: 화면 틀, 메뉴, 결과 표, 정착·이음표 스타일
 - `src/engine/annotator.js`: 일람표 인식, 주석 배치, PDF 생성을 담당하는 엔진. 결과 영역을 id로 찾아 채웁니다.
 - `src/sw.ts`, `scripts/build-service-worker.mjs`: 오프라인 캐시 (Serwist)
 - `tests`: 모의 도면과 비교 테스트. 실제 현장 도면은 저장소에 넣지 않습니다.
@@ -41,4 +42,4 @@ GitHub Pages가 `main` 브랜치의 `/docs` 폴더를 제공합니다. 소스를
 
 ## 라이브러리
 
-pdf.js(Apache-2.0), pdf-lib·fontkit·React·Serwist(MIT), JSZip(MIT 또는 GPL-3.0), 나눔고딕([OFL](public/fonts/OFL.txt))
+pdf.js(Apache-2.0), pdf-lib·fontkit·React·Serwist·Phosphor Icons(MIT), JSZip(MIT 또는 GPL-3.0), 나눔고딕([OFL](public/fonts/OFL.txt)), Pretendard·Inter(OFL)

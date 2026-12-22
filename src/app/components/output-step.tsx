@@ -1,3 +1,5 @@
+import { ArrowCounterClockwiseIcon } from '@phosphor-icons/react';
+
 import { actions } from '~/engine/annotator';
 
 const OPTIONS = [
@@ -21,118 +23,118 @@ const OPTIONS = [
       '철근 표기·재료강도·정착·이음·갈고리 표를 표제 박스 근처 여백에 삽입 (도면당 1회)',
   },
 ];
+
+const NUMBERS = [
+  {
+    id: 'optSize',
+    label: '글자 크기 (pt)',
+    value: 7,
+    min: 4,
+    max: 20,
+    step: 0.5,
+  },
+  {
+    id: 'optX',
+    label: '가로 오프셋 (pt)',
+    value: 10,
+    min: -80,
+    max: 80,
+    step: 1,
+  },
+  {
+    id: 'optY',
+    label: '세로 오프셋 (pt)',
+    value: 0,
+    min: -40,
+    max: 40,
+    step: 1,
+  },
+];
+
+const RESULTS = [
+  { id: 'rOk', label: '삽입 완료' },
+  { id: 'rMiss', label: '미매칭 위치' },
+  { id: 'rTotal', label: '대상 태그 위치' },
+];
+
 export function OutputStep() {
   return (
-    <div className="sec disabled" id="sec3">
-      <div className="step-title">
-        <span className="num">3</span> 주석 삽입 &amp; PDF 생성
-      </div>
-      <div className="fdonly rb-note" style={{ marginBottom: '10px' }}>
-        기초 모드: 평면도에 쓰인 기초 부호의 일람표 상세를 벡터 그대로 발췌해,
-        빈 공간에 가장 크게 들어가는 배율·배열로 삽입합니다. 그리드·축
-        번호·치수·도면명은 가려질 수 있고, 부재 부호·주기·도면 내용은 피합니다.
-      </div>
-      <div
-        className="nofd"
-        style={{ fontSize: '12px', color: '#666', marginBottom: '10px' }}
-      >
-        색상: 세로 태그 →{' '}
-        <span style={{ color: '#c00', fontWeight: '700' }}>빨간색</span> / 가로
-        태그 → <span style={{ color: '#00c', fontWeight: '700' }}>파란색</span>{' '}
-        (자동)
-      </div>
-      <div className="opts nofd">
-        <div className="opt">
-          <label htmlFor="optSize">글자 크기 (pt)</label>
-          <input
-            type="number"
-            id="optSize"
-            defaultValue="7"
-            min="4"
-            max="20"
-            step="0.5"
-          />
+    <div className="group disabled" id="sec3">
+      <h2 className="cap">
+        <span className="num">3</span> 주석 삽입
+      </h2>
+
+      <p className="foot fdonly">
+        평면도에 쓰인 기초 부호의 일람표 상세를 벡터 그대로 발췌해, 빈 공간에
+        가장 크게 들어가는 배율·배열로 삽입합니다. 그리드·축 번호·치수·도면명은
+        가려질 수 있고, 부재 부호·주기·도면 내용은 피합니다.
+      </p>
+
+      <div className="nofd">
+        {NUMBERS.map(({ id, label, value, ...range }) => (
+          <div className="cellrow wide" key={id}>
+            <label htmlFor={id}>{label}</label>
+            <input type="number" id={id} defaultValue={value} {...range} />
+          </div>
+        ))}
+
+        <div className="checks">
+          {OPTIONS.map(({ id, label, title }) => (
+            <label key={id} title={title}>
+              <input type="checkbox" id={id} defaultChecked />
+              {label}
+            </label>
+          ))}
         </div>
-        <div className="opt">
-          <label htmlFor="optX">가로 오프셋 (pt)</label>
-          <input type="number" id="optX" defaultValue="10" min="-80" max="80" />
-        </div>
-        <div className="opt">
-          <label htmlFor="optY">세로 오프셋 (pt)</label>
-          <input type="number" id="optY" defaultValue="0" min="-40" max="40" />
-        </div>
+        <p className="foot">
+          주석 색상은 자동입니다. 세로 태그는{' '}
+          <b style={{ color: '#c00' }}>빨간색</b>, 가로 태그는{' '}
+          <b style={{ color: '#00c' }}>파란색</b>.
+        </p>
+        <div className="foot" id="rbSum" />
       </div>
-      <div className="rb-sum nofd" id="rbSum" />
+
       <div className="pgbar-wrap" id="pgwrap">
         <div className="pgbar">
           <div className="pgfill" id="pgfill" />
         </div>
-        <div className="pgtxt" id="pgtxt" />
+        <div className="foot" id="pgtxt" />
       </div>
-      <div className="acts" style={{ marginTop: '14px', alignItems: 'center' }}>
-        {OPTIONS.map(({ id, label, title }) => (
-          <label
-            key={id}
-            className="nofd"
-            title={title}
-            style={{
-              fontSize: '12px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '5px',
-              marginRight: '10px',
-              cursor: 'pointer',
-            }}
-          >
-            <input type="checkbox" id={id} defaultChecked />
-            {label}
-          </label>
-        ))}
-        <button type="button" id="genbtn" onClick={() => actions.generate()}>
+
+      <div className="acts">
+        <button
+          type="button"
+          className="btn pri"
+          id="genbtn"
+          onClick={() => actions.generate()}
+        >
           주석 삽입 실행
         </button>
       </div>
+
       <div className="hidden" id="genres">
-        <div className="result-nums">
-          <div className="rn">
-            <div className="n" id="rOk" style={{ color: '#1a7a3c' }}>
-              0
+        <div className="nums">
+          {RESULTS.map(({ id, label }) => (
+            <div key={id}>
+              <span id={`${id}L`}>{label}</span>
+              <b id={id}>0</b>
             </div>
-            <div className="l" id="rOkL">
-              삽입 완료
-            </div>
-          </div>
-          <div className="rn">
-            <div className="n" id="rMiss" style={{ color: '#b00' }}>
-              0
-            </div>
-            <div className="l" id="rMissL">
-              미매칭 위치
-            </div>
-          </div>
-          <div className="rn">
-            <div className="n" id="rTotal">
-              0
-            </div>
-            <div className="l" id="rTotalL">
-              대상 태그 위치
-            </div>
-          </div>
+          ))}
         </div>
-        <div className="rep-n" id="rExcl" style={{ padding: '6px 0 0' }} />
+        <div className="foot" id="rExcl" />
         <div id="msn" />
         <div id="outSplit" />
         <div className="acts">
           <button
             type="button"
-            className="ok"
+            className="btn ok"
             onClick={() => actions.downloadPDF()}
           >
             PDF 다운로드
           </button>
           <button
             type="button"
-            className="ok hidden"
+            className="btn ok hidden"
             id="zipBtn"
             onClick={() => actions.downloadSplitZip()}
           >
@@ -140,10 +142,10 @@ export function OutputStep() {
           </button>
           <button
             type="button"
-            className="ghost"
+            className="btn"
             onClick={() => actions.resetStep3()}
           >
-            ↺ 재실행
+            <ArrowCounterClockwiseIcon weight="bold" aria-hidden /> 재실행
           </button>
         </div>
       </div>

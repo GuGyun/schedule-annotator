@@ -41,7 +41,7 @@ let planFile = null,
 let floorApplied = null; // 마지막으로 적용한 층 (일람표 수정 시 자동 재적용)
 let lastSourceNames = []; // 일람표 원본 파일명 (JSON 저장용)
 const DZ1_HTML =
-  '클릭 또는 파일 드래그 — 일람표 PDF (텍스트 레이어 포함본)<div style="font-size:11px;color:#888;margin-top:4px">Ctrl(또는 Cmd) 클릭으로 다중 선택</div>';
+  '클릭 또는 파일 드래그 — 일람표 PDF (텍스트 레이어 포함본)<div style="color:#888;margin-top:4px">Ctrl(또는 Cmd) 클릭으로 다중 선택</div>';
 const DZ2_HTML = '클릭 또는 파일 드래그 — 구조 평면도 PDF (CAD 출력본)';
 
 // ── Mode ──────────────────────────────────────────────
@@ -843,7 +843,7 @@ async function handleSchedule(files) {
           `인식 실패 — 기초 ${sn.plan ? '평면도' : '일람표'}로 보입니다(기초 부호 ${sn.fd}개). 지금은 '${{ wall: '벽체', beam: '보', column: '기둥' }[scheduleMode]}' 모드입니다.`,
         );
         dz.className = 'dz err';
-        dz.innerHTML = `기초 도면으로 보입니다 — <button data-act="fdSwitchRetry">기초 모드로 전환해 다시 처리</button>`;
+        dz.innerHTML = `기초 도면으로 보입니다 — <button class="btn pri" data-act="fdSwitchRetry">기초 모드로 전환해 다시 처리</button>`;
         fdRetryFiles = sn.plan ? null : files;
         document.getElementById('res1').classList.add('hidden');
         return;
@@ -860,7 +860,7 @@ async function handleSchedule(files) {
     dz.innerHTML =
       '✓ ' +
       esc(files.map((f) => f.name).join(', ')) +
-      '<div style="font-size:11px;margin-top:4px">' +
+      '<div style="margin-top:4px">' +
       tags.length +
       '개 태그 · ' +
       total +
@@ -944,9 +944,9 @@ function renderRawTable(data) {
         .join('');
       const rn =
         i === 0 && e._renamedFrom
-          ? `<div style="font-size:10px;color:#e65100" title="오인식 추천으로 부호 변경">← ${esc(e._renamedFrom)}</div>`
+          ? `<div style="color:#e65100" title="오인식 추천으로 부호 변경">← ${esc(e._renamedFrom)}</div>`
           : '';
-      tr.innerHTML = `<td>${i === 0 ? `<span class="tag">${esc(tag)}</span>${rn}` : ''}</td>${cells}<td><button class="ghost del-btn" data-tag="${esc(tag)}" data-i="${i}" style="font-size:11px;padding:2px 7px;color:#b91c1c;border-color:#fca5a5">삭제</button></td>`;
+      tr.innerHTML = `<td>${i === 0 ? `<span class="tag">${esc(tag)}</span>${rn}` : ''}</td>${cells}<td><button class="ghost del-btn" data-tag="${esc(tag)}" data-i="${i}" style="color:#b91c1c;border-color:#fca5a5">삭제</button></td>`;
       tbody.appendChild(tr);
     });
   }
@@ -1454,8 +1454,8 @@ function refreshPageFloors() {
       .map((x) => `<option${x === f ? ' selected' : ''}>${esc(x)}</option>`)
       .join('') +
     `<option value="skip"${f === 'skip' ? ' selected' : ''}>(주석 안 넣음)</option>`;
-  box.innerHTML = `<div style="font-weight:700;font-size:12px;margin:10px 0 4px">페이지별 작업 층 <span style="font-weight:400;color:#666">— 도면명에서 자동으로 읽은 층입니다. 다르면 고쳐 주세요.</span></div>
-  <div class="tw"><table style="margin-top:0"><tr><th>쪽</th><th>도면명</th><th>읽은 층</th><th>적용 층</th></tr>${planPages.map((p, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${esc(p.title || '-')}</td><td>${esc(p.det || '-')}</td><td><select data-pf="${i}">${opts(pageFloors[i])}</select>${p.det && floorList.length && !floorList.includes(p.det) ? ' <span style="color:#b35c00;font-size:11px">⚠ STEP 1 목록에 없음</span>' : ''}</td></tr>`).join('')}</table></div>`;
+  box.innerHTML = `<div style="font-weight:700;margin:10px 0 4px">페이지별 작업 층 <span style="font-weight:400;color:#666">— 도면명에서 자동으로 읽은 층입니다. 다르면 고쳐 주세요.</span></div>
+  <div class="tw"><table style="margin-top:0"><tr><th>쪽</th><th>도면명</th><th>읽은 층</th><th>적용 층</th></tr>${planPages.map((p, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${esc(p.title || '-')}</td><td>${esc(p.det || '-')}</td><td><select data-pf="${i}">${opts(pageFloors[i])}</select>${p.det && floorList.length && !floorList.includes(p.det) ? ' <span style="color:#b35c00;">⚠ STEP 1 목록에 없음</span>' : ''}</td></tr>`).join('')}</table></div>`;
   box.querySelectorAll('select[data-pf]').forEach((s) =>
     s.addEventListener('change', () => {
       pageFloors[+s.dataset.pf] = s.value;
@@ -2998,7 +2998,7 @@ function renderMatchReport(missed) {
                 sg
                   .map(
                     (S) =>
-                      `<b>${esc(S)}</b> <small style="color:#888">(${esc(diffNote(t, S))})</small> <button class="ghost sug-btn" data-from="${esc(S)}" data-to="${esc(t)}" style="font-size:11px;padding:1px 8px">일람표 부호를 ${esc(t)}(으)로 변경</button>`,
+                      `<b>${esc(S)}</b> <small style="color:#888">(${esc(diffNote(t, S))})</small> <button class="ghost sug-btn" data-from="${esc(S)}" data-to="${esc(t)}" >일람표 부호를 ${esc(t)}(으)로 변경</button>`,
                   )
                   .join(' 또는 ') +
                 ` 와 비슷합니다 — 같은 부재일 가능성</div>`,
@@ -3310,9 +3310,9 @@ function renderRebarEditor() {
   <div class="rb-bar">
     <button class="ghost rbs" data-act="rbNewSite" title="행 구성·fck·철근 강도는 그대로 두고 정착·이음 값을 KDS 계산값으로 새로 채움">새 현장 (계산값으로 시작)</button>
     <button class="ghost rbs" data-act="rbFillCalc">KDS 계산값으로 채우기</button>
-    <button class="ghost rbs" data-act="rbReset">↺ 구조일반사항 기본값</button>
-    <button class="ghost rbs" data-act="rbExport">💾 JSON 저장</button>
-    <button class="ghost rbs" data-act="pickFile" data-args='["rbFi"]'>📂 JSON 불러오기</button>
+    <button class="ghost rbs" data-act="rbReset">구조일반사항 기본값</button>
+    <button class="ghost rbs" data-act="rbExport">JSON 저장</button>
+    <button class="ghost rbs" data-act="pickFile" data-args='["rbFi"]'>JSON 불러오기</button>
     <button class="ghost rbs" data-act="pickFile" data-args='["rbFontFi"]' title="글꼴을 내려받지 못할 때 PC의 한글 TTF/OTF 글꼴 파일을 직접 지정">한글 글꼴 파일 지정</button>
     <span class="rb-note" id="rbFontName">${kFontUserName ? '사용 글꼴: ' + esc(kFontUserName) : ''}</span>
   </div>
@@ -3379,7 +3379,7 @@ function renderRebarEditor() {
   h += `<div id="rbDiff"></div>
   <div class="rb-note">계산식 (KDS 14 20 52, λ=1·β=1·Ktr=0) — 약산식: 0.6·db·fy/√fck (D19 이하 ×0.8) · 정밀식: 0.9·db·fy/√fck × γ / min(2.5, c/db), γ=0.8(D19 이하) · 상부근 ×1.3 · B급 이음 = 1.3×정착 · 300mm 이상, 10mm 단위 올림 · 갈고리 표는 계산하지 않음. 주황 칸에 마우스를 올리면 계산값이 보입니다.</div>
   <div class="rb-h" style="margin-top:14px">출력 미리보기 <span class="rb-note" style="font-weight:400">— 도면에 그리는 것과 같은 글꼴·배치 (실제 도면에는 여백에 맞춰 글자 4~7pt로 축소)</span></div>
-  <div id="rbPrevMsg" class="rb-note"></div><canvas id="rbPrev" style="border:1px solid #ddd;background:#fff;max-width:100%"></canvas>`;
+  <div id="rbPrevMsg" class="rb-note"></div><div><canvas id="rbPrev" style="border:1px solid #ddd;background:#fff;max-width:100%"></canvas></div>`;
   el.innerHTML = h;
   // 이벤트
   el.querySelectorAll('input.e').forEach((inp) => {
@@ -3509,7 +3509,7 @@ function rbSummary() {
     (d.length
       ? ` <span style="color:#b35c00">· ⚠ 계산값과 다른 칸 ${d.length}건</span>`
       : ` <span style="color:#1a7a3c">· ✓ 계산값 일치</span>`) +
-    ` <button class="ghost rbs" data-act="showTab" data-args='["rebar"]'>표 보기·수정</button>`;
+    ` <a class="ghost rbs" href="#rebar">표 보기·수정</a>`;
 }
 function rbOnScheduleChange() {
   if (!document.getElementById('tabRebar')?.classList.contains('hidden'))
@@ -3764,9 +3764,6 @@ async function rbPreview() {
 function showTab(t) {
   document.getElementById('tabAnno').classList.toggle('hidden', t !== 'anno');
   document.getElementById('tabRebar').classList.toggle('hidden', t !== 'rebar');
-  document
-    .querySelectorAll('.tab')
-    .forEach((b) => b.classList.toggle('active', b.dataset.t === t));
   if (t === 'rebar') renderRebarEditor();
   else rbSummary();
   window.scrollTo({ top: 0 });
@@ -4356,8 +4353,8 @@ async function fdHandleSchedule(files) {
   setStat(1, 'ok', `기초 상세 ${tags.length}종 인식: ${tags.join(', ')}`);
   const el = document.getElementById('fdRes1');
   el.classList.remove('hidden');
-  el.innerHTML = `<div style="font-size:12px;color:#555;margin:10px 0 6px">인식한 상세 범위 — 이 그림이 그대로 평면도에 들어갑니다.${dup.length ? ` <span style="color:#b35c00">(같은 부호가 여러 곳에 있어 처음 것을 사용: ${[...new Set(dup)].join(', ')})</span>` : ''}</div><div class="fd-thumbs">${tags.map((t) => `<figure><canvas data-fd="${t}"></canvas><figcaption>${esc(fdTypes[t].head)}<br><span>${esc(fdSched[fdTypes[t].si].name)}${fdSched[fdTypes[t].si].pages.length > 1 ? ' p' + (fdTypes[t].pg + 1) : ''}</span></figcaption></figure>`).join('')}</div>
-  <div class="acts"><button data-act="goStep2">다음 → 평면도 업로드</button></div>`;
+  el.innerHTML = `<div style="color:#555;margin:10px 0 6px">인식한 상세 범위 — 이 그림이 그대로 평면도에 들어갑니다.${dup.length ? ` <span style="color:#b35c00">(같은 부호가 여러 곳에 있어 처음 것을 사용: ${[...new Set(dup)].join(', ')})</span>` : ''}</div><div class="fd-thumbs">${tags.map((t) => `<figure><canvas data-fd="${t}"></canvas><figcaption>${esc(fdTypes[t].head)}<br><span>${esc(fdSched[fdTypes[t].si].name)}${fdSched[fdTypes[t].si].pages.length > 1 ? ' p' + (fdTypes[t].pg + 1) : ''}</span></figcaption></figure>`).join('')}</div>
+  <div class="acts"><button class="btn pri" data-act="goStep2">다음 → 평면도 업로드</button></div>`;
   el.querySelectorAll('canvas[data-fd]').forEach((cv) => {
     const c = fdTypes[cv.dataset.fd],
       pg = fdSched[c.si].pages[c.pg],
@@ -4477,7 +4474,7 @@ async function fdHandlePlan(buf) {
 function fdPlanReport(tot) {
   const t = Object.keys(tot).sort(fdCmp),
     u = Object.keys(fdPlan.unknown).sort(fdCmp);
-  let h = `<div style="font-size:12px;margin-bottom:4px">평면도 기초 부호 (상세 삽입 대상):</div>${t.map((k) => `<span>${esc(k)} ×${tot[k]}</span>`).join('') || '<span>없음</span>'}`;
+  let h = `<div style="margin-bottom:4px">평면도 기초 부호 (상세 삽입 대상):</div>${t.map((k) => `<span>${esc(k)} ×${tot[k]}</span>`).join('') || '<span>없음</span>'}`;
   if (u.length)
     h += `<div class="rb-warn">⚠ 일람표에 상세가 없는 기초 부호: ${u.map((k) => `${esc(k)} ×${fdPlan.unknown[k]}`).join(', ')} — 해당 일람표를 STEP 1에 함께 올리면 넣을 수 있습니다.</div>`;
   if (fdPlan.mism.length)

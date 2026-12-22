@@ -1,0 +1,311 @@
+/* 엔진이 채우는 표·상태·리포트 */
+.stat,
+.resbox {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--fill);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.resbox {
+  display: none;
+}
+
+.stat.ok,
+.resbox {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.stat:is(.er, .err) {
+  background: var(--bad-soft);
+  color: #c00;
+}
+
+.resbox.warn {
+  background: #fffde7;
+  color: #8a5a00;
+}
+
+.dbg {
+  display: none;
+  margin-top: 8px;
+  padding: 10px 14px;
+  max-height: 140px;
+  overflow-y: auto;
+  border-radius: 10px;
+  background: #fffde7;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.dbg code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #eee;
+}
+
+.tw {
+  max-height: 360px;
+  overflow: auto;
+  margin-top: 8px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--sep);
+}
+
+.tw table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tw th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 12px;
+  background: var(--fill);
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tw td {
+  padding: 6px 12px;
+  border-top: 1px solid var(--sep);
+}
+
+.tw select {
+  min-height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fill);
+  padding: 0 8px;
+  font: 500 14px var(--sf);
+}
+
+.tag {
+  font-weight: 700;
+  color: #003c8f;
+}
+
+.spec {
+  color: var(--bad);
+}
+
+.miss {
+  color: var(--muted);
+}
+
+.floor-badge {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #fffde7;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cell-in {
+  width: 100%;
+  min-width: 96px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--bad);
+  font: 500 14px var(--sf);
+}
+
+.cell-in.fl {
+  min-width: 64px;
+  color: var(--ink);
+}
+
+.cell-in:hover {
+  background: var(--fill);
+}
+
+.cell-in.empty {
+  background: #fdecea;
+}
+
+.cell-in.edited {
+  background: #fff3cd;
+}
+
+.cell-in.warn {
+  box-shadow: inset 0 0 0 2px var(--warn);
+}
+
+.cell-in:focus {
+  outline: 2px solid var(--acc);
+  outline-offset: 0;
+  background: #fff;
+}
+
+.legend {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin: 0 4px 0 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  vertical-align: -1px;
+}
+
+.legend:first-child {
+  margin-left: 0;
+}
+
+.tprev {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.tprev > div {
+  width: 100%;
+}
+
+.tprev > span,
+.rep-b > span {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--fill);
+}
+
+.rep {
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--bg);
+  font-size: 14px;
+}
+
+.rep-h {
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+.rep-b {
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
+
+.rep-b > span {
+  margin: 0 6px 6px 0;
+  background: #fff;
+}
+
+.rep-n {
+  padding: 0 14px 12px;
+  color: var(--sub);
+  font-size: 13px;
+}
+
+.rep.r1 .rep-h {
+  background: #fdecea;
+  color: var(--bad);
+}
+
+.rep.r2 .rep-h {
+  background: #fff8e1;
+  color: #8a5a00;
+}
+
+.rep.r3 .rep-h {
+  background: #eef4ff;
+  color: #1a4f9c;
+}
+
+.pgbar-wrap {
+  display: none;
+  margin-top: 16px;
+}
+
+.pgbar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--fill);
+}
+
+.pgfill {
+  width: 0;
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.2s;
+}
+
+.nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.nums > div {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.nums span {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: -0.04em;
+}
+
+.nums b {
+  font-size: 28px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+#rOk {
+  color: var(--ok);
+}
+
+#rMiss {
+  color: var(--bad);
+}
+
+.fd-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fd-thumbs figure {
+  margin: 0;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--sep);
+  text-align: center;
+}
+
+.fd-thumbs figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.fd-thumbs figcaption span {
+  color: #888;
+}
+
+#fdRes1,
+#pageFloors {
+  font-size: 14px;
+}

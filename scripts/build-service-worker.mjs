@@ -17,7 +17,7 @@ const { count, size, warnings } = await injectManifest({
   swSrc: 'node_modules/.cache/worker.js',
   swDest: `${dir}/sw.js`,
   globDirectory: dir,
-  globPatterns: ['**/*.{html,js,css,ttf,txt}'],
+  globPatterns: ['**/*.{html,js,css,ttf,txt,woff2}'],
   globIgnores: ['sw.js'],
   maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
 });

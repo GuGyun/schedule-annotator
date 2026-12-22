@@ -1,0 +1,129 @@
+.app {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: var(--cell);
+}
+
+.sidebar-head,
+.brand,
+.sidebar-head button {
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-head {
+  height: 80px;
+  justify-content: space-between;
+  padding: 0 16px 0 24px;
+}
+
+.brand {
+  gap: 9px;
+  font-weight: 750;
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+
+.brand svg {
+  color: var(--acc);
+}
+
+.sidebar-head button {
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sub);
+}
+
+nav[data-collapsed='true'] :is(.brand, a span) {
+  display: none;
+}
+
+.nav-links {
+  display: grid;
+  gap: 2px;
+  max-height: calc(100dvh - 80px);
+  padding: 0 12px 12px;
+  overflow: auto;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  color: var(--sub);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+nav[data-collapsed='true'] :is(.sidebar-head, a) {
+  justify-content: center;
+  padding: 0;
+}
+
+nav a:hover,
+.sidebar-head button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+nav a.on {
+  background: var(--fill);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sidebar-resize {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  width: 8px;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.sidebar-resize::-webkit-slider-thumb {
+  appearance: none;
+}
+
+.sidebar-resize::-moz-range-thumb {
+  opacity: 0;
+}
+
+.sidebar-resize:is(:hover, :active, :focus-visible) {
+  outline: none;
+  background: linear-gradient(
+    to right,
+    transparent 3px,
+    var(--acc) 3px 5px,
+    transparent 5px
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  nav a {
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+}
