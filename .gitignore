@@ -1,0 +1,11 @@
+node_modules/
+.vite/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+# 현장 도면은 올리지 않는다
+*.pdf
+*.dwg
+*.dxf

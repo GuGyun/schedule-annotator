@@ -1,0 +1,7 @@
+shamefullyHoist: true
+ignoredOptionalDependencies:
+  - canvas
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  '@parcel/watcher': true
