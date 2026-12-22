@@ -199,6 +199,16 @@ h3 {
   padding: 14px 0;
 }
 
+/* 숫자 세 자리 바로 뒤에 조절 화살표가 온다 */
+.cellrow input[type='number'] {
+  flex: none;
+  width: calc(3.5ch + 18px);
+}
+
+.cellrow input[type='number']::-webkit-inner-spin-button {
+  opacity: 1;
+}
+
 .cellrow input:focus-visible {
   outline: none;
   box-shadow: inset 0 -2px var(--primary);
